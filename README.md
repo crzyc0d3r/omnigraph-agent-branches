@@ -4,9 +4,9 @@ Show why isolated graph branches prevent a stale agent write from erasing anothe
 
 The runnable Python replay is an independent teaching model. The repository also contains a native graph schema, JSONL data, query, and an argument-safe adapter for the public [Omnigraph CLI](https://github.com/ModernRelay/omnigraph).
 
-## Run
+## Replay the conflict locally
 
-Python 3.10+; no Python packages required.
+The offline demo uses only the Python 3.10+ standard library.
 
 ```powershell
 python -B app.py demo
@@ -26,17 +26,7 @@ This explicitly creates and mutates a **new local graph**, using subprocess argu
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    S[Seed snapshot] --> A[Agent migration branch]
-    S --> B[Agent owner branch]
-    A --> D[Review six-write diff]
-    D --> M[Reviewer merge into main]
-    B --> C[Record conflict: stale sessions]
-    M --> F[Refresh owner branch]
-    F --> R[Merge owner while preserving Postgres]
-    S --> H[Immutable historical read]
-```
+![Omnigraph Agent Branches · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
