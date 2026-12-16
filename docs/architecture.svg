@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="954" height="701" viewBox="0 0 954 701" role="img" aria-labelledby="title description">
+  <title id="title">Omnigraph Agent Branches · Architecture and data flow</title>
+  <desc id="description">Seed snapshot → Agent migration branch. Seed snapshot → Agent owner branch. Agent migration branch → Review six-write diff. Review six-write diff → Reviewer merge into main. Agent owner branch → Record conflict: stale sessions. Reviewer merge into main → Refresh owner branch. Refresh owner branch → Merge owner while preserving Postgres. Seed snapshot → Immutable historical read.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+  </defs>
+  <rect x="1" y="1" width="952" height="699" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M358.79,68.45 C325.95,80.76 288.51,94.8 254.59,107.52" class="edge-bg"/><path d="M358.79,68.45 C325.95,80.76 288.51,94.8 254.59,107.52" class="edge"/><polygon class="arrow" points="255.88,110.89 244.97,111.13 253.35,104.14"/></g>
+    <g class="gray"><path d="M448,68.3 C448,77.85 448,88.44 448,98.66" class="edge-bg"/><path d="M448,68.3 C448,77.85 448,88.44 448,98.66" class="edge"/><polygon class="arrow" points="451.6,98.48 448,108.78 444.39,98.48"/></g>
+    <g class="gray"><path d="M152,181.25 C152,191.98 152,204.09 152,215.63" class="edge-bg"/><path d="M152,181.25 C152,191.98 152,204.09 152,215.63" class="edge"/><polygon class="arrow" points="155.6,215.57 152,225.87 148.39,215.57"/></g>
+    <g class="gray"><path d="M152,298.25 C152,308.98 152,321.09 152,332.63" class="edge-bg"/><path d="M152,298.25 C152,308.98 152,321.09 152,332.63" class="edge"/><polygon class="arrow" points="155.6,332.57 152,342.87 148.39,332.57"/></g>
+    <g class="gray"><path d="M448,181.25 C448,190.72 448,201.26 448,211.54" class="edge-bg"/><path d="M448,181.25 C448,190.72 448,201.26 448,211.54" class="edge"/><polygon class="arrow" points="451.6,211.53 448,221.83 444.39,211.53"/></g>
+    <g class="gray"><path d="M152,415.29 C152,424.84 152,435.44 152,445.66" class="edge-bg"/><path d="M152,415.29 C152,424.84 152,435.44 152,445.66" class="edge"/><polygon class="arrow" points="155.6,445.47 152,455.77 148.39,445.47"/></g>
+    <g class="gray"><path d="M152,528.25 C152,537.72 152,548.26 152,558.54" class="edge-bg"/><path d="M152,528.25 C152,537.72 152,548.26 152,558.54" class="edge"/><polygon class="arrow" points="155.6,558.53 152,568.83 148.39,558.53"/></g>
+    <g class="gray"><path d="M539.62,68.45 C573.49,80.82 612.14,94.93 647.1,107.69" class="edge-bg"/><path d="M539.62,68.45 C573.49,80.82 612.14,94.93 647.1,107.69" class="edge"/><polygon class="arrow" points="648.17,104.24 656.61,111.16 645.69,111.02"/></g>
+    <g class="ink"><rect class="node" x="347" y="-0.01" width="202" height="68" rx="14"/><circle class="well" cx="378" cy="33.99" r="20"/><use xlink:href="#i-doc" transform="translate(364.8,20.79) scale(.55)"/><text x="469" y="39.99" class="main">Seed snapshot</text></g>
+    <g class="blue"><rect class="node" x="10" y="112.99" width="284" height="68" rx="14"/><circle class="well" cx="41" cy="146.99" r="20"/><use xlink:href="#i-branch" transform="translate(27.8,133.79) scale(.55)"/><text x="173" y="152.99" class="main">Agent migration branch</text></g>
+    <g class="blue"><rect class="node" x="321" y="112.99" width="254" height="68" rx="14"/><circle class="well" cx="352" cy="146.99" r="20"/><use xlink:href="#i-branch" transform="translate(338.8,133.79) scale(.55)"/><text x="469" y="152.99" class="main">Agent owner branch</text></g>
+    <g class="green"><rect class="node" x="26" y="229.99" width="252" height="68" rx="14"/><circle class="well" cx="57" cy="263.99" r="20"/><use xlink:href="#i-pen" transform="translate(43.8,250.79) scale(.55)"/><text x="173" y="269.99" class="main">Review six-write diff</text></g>
+    <g class="violet"><rect class="node" x="0" y="346.99" width="304" height="68" rx="14"/><circle class="well" cx="31" cy="380.99" r="20"/><use xlink:href="#i-eye" transform="translate(17.8,367.79) scale(.55)"/><text x="173" y="386.99" class="main">Reviewer merge into main</text></g>
+    <g class="green"><rect class="node" x="319.5" y="225.99" width="257" height="76" rx="14"/><circle class="well" cx="350.5" cy="263.99" r="20"/><use xlink:href="#i-check" transform="translate(337.3,250.79) scale(.55)"/><text x="469" y="258.49" class="main">Record conflict: stale</text><text x="469" y="281.49" class="main">sessions</text></g>
+    <g class="violet"><rect class="node" x="19" y="459.99" width="266" height="68" rx="14"/><circle class="well" cx="50" cy="493.99" r="20"/><use xlink:href="#i-loop" transform="translate(36.8,480.79) scale(.55)"/><text x="173" y="499.99" class="main">Refresh owner branch</text></g>
+    <g class="green"><rect class="node" x="28" y="572.99" width="248" height="76" rx="14"/><circle class="well" cx="59" cy="610.99" r="20"/><use xlink:href="#i-db" transform="translate(45.8,597.79) scale(.55)"/><text x="173" y="605.49" class="main">Merge owner while</text><text x="173" y="628.49" class="main">preserving Postgres</text></g>
+    <g class="green"><rect class="node" x="602.5" y="112.99" width="299" height="68" rx="14"/><circle class="well" cx="633.5" cy="146.99" r="20"/><use xlink:href="#i-grid" transform="translate(620.3,133.79) scale(.55)"/><text x="773" y="152.99" class="main">Immutable historical read</text></g>
+  </g>
+</svg>
